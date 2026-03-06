@@ -1,0 +1,138 @@
+\defn{Heat Equation}{
+    \[u_t - \alpha^2 u_{xx} = f(x)\]
+}
+\rmkb{
+    For our class, we lay out heat equation with the following conditions:
+    \begin{itemize}
+        \item PDE: $u_t-\alpha^2 u_{xx}=0$, $0<x<1$, $t>0$
+        \item BCs: $u(t,0) = 0, u(t,1)=0$, $t>0$
+        \begin{itemize}
+            \item We subject the PDE to Dirichlet boundary conditions (which are homogeneous in this case)
+        \end{itemize}
+        \item IC: $u(0,x) = u_0(x)=\sin(n\pi x)$
+    \end{itemize}
+    How do we approach this PDE?
+    \begin{itemize}
+        \item Write $u(t,x)=T(t)X(x)$ (separation of variables assumption), converting ``PDE$\to$ODE"s
+        \item Impose BCs
+        \item Impose IC
+    \end{itemize}
+}
+We can continue with the following:
+\pf{
+    Let $u(t,x)=T(t)X(x)$\\
+    By differentiation
+    \[u_t = T^\prime(t)X(x)\]
+    \[u_{xx} = T(t)X^{\prime\prime}(x)\]
+    Sub back into heat equation
+    \[T^\prime(t)X(x)-\alpha^2 T(t)X^{\prime\prime}(x)=0\]
+    Assume $u(t,x)$ is nonzero (we want to avoid the trivial solution because it isn't interesting)\\
+    Divide by $\alpha^2 u(t,x)\Rightarrow \alpha^2 T(t)X(x)$
+    \[\frac{T^\prime(t)X(x)}{\alpha^2T(t)X(x)}-\frac{\alpha^2 T(t)X^{\prime\prime}(x)}{\alpha^2T(t)X(x)}=0\]
+    becomes
+    \[\frac{T^\prime(t)}{\alpha^2 T(t)}=\frac{X^{\prime\prime}(x)}{X(x)}=k\]
+    \begin{itemize}
+        \item $k$ is a constant because the only way for functions of two different variables can be equal
+    \end{itemize}
+    From this three-way equality we can write two ODEs
+    \[T^\prime(t)-k\alpha^2T(t)=0\]
+    \begin{itemize}
+        \item Solution to this ODE is $T(t)=Ce^{k\alpha^2 t}$
+    \end{itemize}
+    \[X^{\prime\prime}(x)-kX(x)=0\]
+    Solution to second ODE:
+    \begin{itemize}
+        \item Write characteristic polynomial\[p(r)=r^2-k=0\]
+        \item $X(x)=e^{rx}$. Characteristic polynomial and $r$ depends on the sign of $k$
+        \item We expect $k<0$ so it doesn't blow up $u$ (temperature) as $t\uparrow$
+    \end{itemize}
+    Case 1: $k > 0$ ($u$ blows up but we can also offer a more mathematical interpretation)
+    \begin{itemize}
+        \item $r_{1,2}=\pm \sqrt k\to \{e^{\sqrt k x}, e^{-\sqrt k x}\}$ is our fundamental set of solutions
+        \item Via homogeneous Dirichlet boundary conditions: $u(t,0)=u(t,1) = 0$ via $X(0)=X(1)=0$
+        \item Write out the following matrix form $X(x) = Ae^{\sqrt k x} + Be^{-\sqrt k x}$ where $X(0) = A+B = 0, X(1)=Ae^{\sqrt k} + Be^{-\sqrt k} = 0$
+        \[\begin{bmatrix}
+            1&1\\e^{\sqrt k} &e^{-\sqrt k}
+        \end{bmatrix}\begin{bmatrix}
+            A\\B
+        \end{bmatrix}=\begin{bmatrix}
+            0\\0
+        \end{bmatrix}\]
+        \item Recall property under $Ax=0$, where if $A$ is nonsingular ($det(A)\neq 0$) then $x = \vec 0$. If $A$ is singular, then there are infinitely many solutions
+        \item $det(A)\neq 0\Rightarrow A=B=0$. Not interesting
+    \end{itemize}
+    Case 2: $k=0$
+    \begin{itemize}
+        \item $X^{\prime\prime}(x) = 0$
+        \item Write form $X(x) = Ax+B$ based on second derivative of $X(x)$ being $0$
+        \item By algebra, $A=B=0 \Rightarrow u=0$ based on boundary conditions $X(0)$, $X(1)$. Not interesting
+    \end{itemize}
+    Case 3: $k<0$. Let's define $k=-\lambda^2$
+    \begin{itemize}
+        \item Make the substitution
+        \[X^{\prime\prime}(x) + \lambda^2 X(x)=0\]
+        \[p(r)=r^2+\lambda^2=0\Rightarrow r_{1,2}=\pm i\lambda\]
+        \item By Euler's formula
+        \[e^{i\lambda x} = \cos (\lambda x)+i\sin(\lambda x)\]
+        This means that 
+        \[X(x) = A\sin(\lambda x) + B\cos(\lambda x)\]
+        \item Note that the other root $e^{-i\lambda x}=\cos(\lambda x)-i\sin (\lambda x)$ is the complex conjugate, so we aren't abandoning it but utilizing properties of complex conjugates
+        \item Take complex conjugates $z=a+ib$, $\bar z = a-ib$. Adding or subtracting then dividing by two can obtain and Real and Imaginary portions
+        \[\frac{z+\bar z}{2}\Rightarrow \Re(z)\in\mathbb R = a\]
+        \[\frac{z-\bar z}{2i}=b=\Im(z)\in \mathbb R\]
+        \begin{itemize}
+            \item $e^{i\lambda x} = \cos(\lambda x)+i\sin (\lambda x)$
+            \item $e^{-i\lambda x}=\cos(\lambda x)-i\sin (\lambda x)$
+            \item Cos represents the Real part, sin represents the Imaginary part
+        \end{itemize}
+        \item $X(x)=A\sin(\lambda x) + B\cos(\lambda x)$
+        \item By principle of superposition: $\Re(e^{i\lambda x}), \Im (e^{i\lambda x})$ are solutions of the ODE
+        \begin{itemize}
+            \item $X_2(x)=\Re(e^{i\lambda x}) = \cos (\lambda x)$
+            \item $X_1(x)=\Im(e^{i\lambda x}) = \sin (\lambda x)$
+        \end{itemize}
+        \item Combining the two:
+        \[X(x)=A\sin(\lambda x) + B\cos (\lambda x)\]
+    \end{itemize}
+    Imposing the BCs
+    \begin{itemize}
+        \item $X(0) = A\sin(0\lambda)+\beta\cos(0\lambda)=0\Rightarrow B = 0$ as $\cos(0)=1$
+        \item $X(1)=A\sin(\lambda) + B\cos(\lambda)=0 \Rightarrow A\sin(\lambda) = 0$. There are two cases here: the trivial solution $A=0$ (not interesting, so skip) and $\sin(\lambda)=0$
+        \begin{itemize}
+            \item The second case involves a periodicity where we let $\lambda=\gamma \pi$, $\gamma=1,2,\cdots$ ($\gamma \in \mathbb Z)$
+            \item Making the substitutions of $B=0, \lambda=\gamma\pi$, we write:
+            \[X(x)=A\sin(\gamma \pi x)\]
+        \end{itemize}
+    \end{itemize}
+    The solution is:
+    \[u(t,x)=T(t)X(x)=Ce^{-(\gamma \pi)^2\alpha^2t}A\sin(\gamma \pi x)\]
+    Let's impose the IC, comparing it to $u(0,x)$ from the solution we just obtained
+    \[u(0,x) = \sin(n\pi x)= Ce^0 A\sin(\gamma \pi x)\Rightarrow C = 1, \gamma = n\]
+    Make the two substitutions to obtain the solution to the IBVP:
+    \[u(t,x)=e^{-(n\pi)^2 \alpha^2 t} \sin (n\pi x)\]
+}
+An example on how to apply the above solution to a problem:
+\ex{
+    \[\text{PDE: } u_t-\alpha^2 u_{xx}=0\;\;\text{ with }0<x<1,t>0\]
+    \[\text{BCs: }\begin{cases}
+        u(t,0)=0\\
+        u(t,1)=0
+    \end{cases}\;\;\text{ with }t>0\]
+    \[\text{IC: } u(0,x)=3\sin(7\pi x) + 12\sin(10 \pi x)\;\;\text{ with } 0<x<1\]
+
+    Apply principle of superposition
+    \begin{itemize}
+        \item Divide into IC$_1,$ IC$_2$.
+        \item IC$_1$: $u_1(0,x)=3\sin(7\pi x)$
+        \item IC$_2$: $u_2(0,x)=12\sin(10\pi x)$
+    \end{itemize}
+    Recall that our IC form from above was of form $\sin(n\pi x)$. We can simply sub out $n=7,n=10$ for our ICs. Recall that our obtained $u(t,x)$ was of form
+    \[u(t,x)=e^{-(n\pi)^2\alpha^2 t} \sin(n\pi x)\]
+    Plugging in $n$:
+    \begin{align*}
+        u_1(t,x)&=3e^{-(7\pi)^2\alpha^2t}\sin(7\pi x)\\
+        u_2(t,x)&=12e^{-(10\pi)^2\alpha^2t}\sin(10\pi x)
+    \end{align*}
+    This implies (via principle of superposition) that
+    \[u(t,x)=u_1(t,x)+u_2(t,x)=3e^{-(7\pi)^2\alpha^2t}\sin(7\pi x)+12e^{-(10\pi)^2\alpha^2t}\sin(10\pi x)\]
+}

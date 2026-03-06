@@ -1,0 +1,39 @@
+\defn{System of 2 Linear PDEs}{
+    \[\frac{\ptl u}{\ptl t} + A\frac{\ptl u}{\ptl x} = 0 \begin{cases}
+        \frac{\ptl u_1}{\ptl t} + a_{11}\frac{\ptl u_1}{\ptl x} + a_{12} u_2 = 0\\
+        \frac{\ptl u_2}{\ptl t} + a_{21}\frac{\ptl u_1}{\ptl x} + a_{22} u_2 = 0
+    \end{cases}\]
+}
+
+\prop{
+    If we can diagonalize A (i.e. $a_{12}=0,a_{21}=0$) we can decouple the system, forming two independent linear PDEs
+}
+
+\lem{Diagonalizing $A$ in Linear PDE system}{
+ $A\to T^{-1}AT=TAT^{-1}=D$ (matrix diagonalization)
+ \begin{itemize}
+     \item There are situations where $A$ is \textbf{not} diagonalizable but we will skip that for simplicity
+ \end{itemize}
+ 1) Multiply $T^{-1}$ on LHS where T is a non-singular matrix (i.e. invertible), matrix of eigenvectors in column format $\vec x^{(i)}$
+ \[T^{-1}\frac{\ptl u}{\ptl t} + T^{-1}A\frac{\ptl u}{\ptl x} = 0\]
+ We need $T$ on RHS but we cannot multiply on RHS of $A$ by $T$ due to partial derivative\vspace{0.15in}\
+ Take identity $TT^{-1}=I$\\
+ We can move $T^{-1}$ into partial derivatives (because it is a scalar matrix)
+ \[\frac{\ptl (T^{-1}u)}{\ptl t} + \underset{T^{-1}AT}{\underbrace{D}}\frac{\ptl (T^{-1}u)}{\ptl x}\]
+}
+\cor{
+    Let $w=T^{-1}u\Rightarrow Tw=TT^{-1}u\Rightarrow u = Tw$\\
+    \[T = \begin{bmatrix}
+        \text{ eigenvectors }
+    \end{bmatrix}, \;D=diag(\lambda_1,\cdots, \lambda _n)\]
+    Laying out the relationship between $u(x,t)$ and $w(x,t)$
+    \begin{itemize}
+        \item $\mathcal P(u)\to \mathcal P(w)$: multiply by $T^{-1}$ (on LHS)
+        \item $\mathcal P(w)\to \mathcal P(u)$: multiply by $T$ (on LHS)
+    \end{itemize}
+}
+
+\defn{Riemann Variables}{
+    Riemann variables (a.k.a. characteristic variables) are scalar components of $w=T^{-1}u$
+    \[w_i(x,t) = \left(T^{-1} u(x,t)\right)_i\]
+}
